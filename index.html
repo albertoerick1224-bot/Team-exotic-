@@ -2,200 +2,451 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Painel AIM HEAD</title>
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+>
+
+<meta name="theme-color" content="#080000">
+
+<title>PAINEL AIM HEAD</title>
 
 <style>
+
+/* ==============================
+   CONFIGURAÇÕES
+================================ */
+
+:root {
+    --red: #ff0033;
+    --red2: #ff1744;
+    --dark: #050000;
+    --card: rgba(20, 0, 3, 0.88);
+    --text: #ffffff;
+    --muted: #a99a9c;
+}
+
+/* ==============================
+   RESET
+================================ */
+
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
 }
 
 body {
-    min-height: 100vh;
     background:
-        radial-gradient(circle at 20% 20%, #6b00ff55, transparent 30%),
-        radial-gradient(circle at 80% 70%, #00eaff44, transparent 30%),
-        linear-gradient(135deg, #03000b, #090020, #02030b);
-    color: white;
+        radial-gradient(
+            circle at 20% 10%,
+            rgba(255, 0, 51, .22),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 80% 90%,
+            rgba(180, 0, 30, .18),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #020000,
+            #100003,
+            #030000
+        );
+
+    color: var(--text);
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
     overflow-x: hidden;
 }
 
-/* ESTRELAS */
-body::before {
-    content: "";
+/* ==============================
+   ESTRELAS
+================================ */
+
+.space {
     position: fixed;
     inset: 0;
+    z-index: -1;
     pointer-events: none;
-    background-image:
-        radial-gradient(white 1px, transparent 1px),
-        radial-gradient(#8b5cff 1px, transparent 1px);
-    background-size: 55px 55px, 90px 90px;
-    opacity: .35;
-    animation: stars 20s linear infinite;
+    overflow: hidden;
 }
 
-@keyframes stars {
-    from { transform: translateY(0); }
-    to { transform: translateY(-90px); }
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 50%;
+    opacity: .7;
+    animation: moveStar 8s linear infinite;
 }
 
-/* LOGIN */
-.login-screen {
+@keyframes moveStar {
+
+    0% {
+        transform: translateY(0);
+        opacity: .2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh);
+        opacity: .1;
+    }
+}
+
+/* ==============================
+   LOGIN
+================================ */
+
+#loginPage {
     position: fixed;
     inset: 0;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 10;
-    background: rgba(1,0,10,.88);
-    backdrop-filter: blur(12px);
+
+    padding: 20px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 0, 40, .12),
+            rgba(0, 0, 0, .95)
+        );
+
+    backdrop-filter: blur(8px);
+
+    z-index: 100;
 }
 
-.login-box {
-    width: 90%;
-    max-width: 380px;
-    padding: 35px 25px;
-    border-radius: 25px;
+.login-card {
+    width: 100%;
+    max-width: 390px;
+
+    padding: 30px 22px;
+
     text-align: center;
-    background: rgba(10,7,30,.85);
-    border: 1px solid #8b5cff;
-    box-shadow: 0 0 35px #6d35ff66;
+
+    background: rgba(10, 0, 2, .94);
+
+    border: 1px solid rgba(255, 0, 51, .65);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 0 15px rgba(255, 0, 51, .25),
+        0 0 70px rgba(255, 0, 51, .12);
 }
 
 .logo {
     font-size: 34px;
     font-weight: 900;
-    color: #a879ff;
-    text-shadow: 0 0 20px #7c35ff;
-    margin-bottom: 8px;
+    letter-spacing: 3px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 8px var(--red),
+        0 0 25px var(--red);
+}
+
+.logo span {
+    color: var(--red);
 }
 
 .creator {
-    color: #aaa;
+    margin-top: 8px;
     margin-bottom: 28px;
+
+    color: var(--muted);
+    font-size: 13px;
 }
 
-input {
+.key-input {
     width: 100%;
+
     padding: 15px;
-    border: 1px solid #7040d8;
+
     border-radius: 12px;
+
+    border: 1px solid rgba(255, 0, 51, .5);
+
     outline: none;
-    background: #05030d;
-    color: white;
+
+    background: #080000;
+
+    color: #ffffff;
+
     text-align: center;
+
     font-size: 16px;
-    margin-bottom: 15px;
+
+    margin-bottom: 13px;
 }
 
-button {
-    border: none;
-    cursor: pointer;
+.key-input:focus {
+    border-color: var(--red);
+
+    box-shadow:
+        0 0 15px rgba(255, 0, 51, .25);
 }
 
-.login-btn {
+.login-button {
     width: 100%;
-    padding: 14px;
+
+    padding: 15px;
+
+    border: none;
     border-radius: 12px;
-    color: white;
-    font-weight: bold;
-    background: linear-gradient(90deg, #632cff, #00bfff);
-    box-shadow: 0 0 20px #633cff66;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b00024,
+            #ff0033,
+            #b00024
+        );
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px rgba(255, 0, 51, .3);
 }
 
-.error {
-    color: #ff4f75;
+.login-button:active {
+    transform: scale(.98);
+}
+
+.login-error {
+    display: none;
+
     margin-top: 12px;
-    display: none;
+
+    color: #ff526e;
+
+    font-size: 13px;
 }
 
-/* PAINEL */
-.panel {
+/* ==============================
+   PAINEL
+================================ */
+
+#panelPage {
     display: none;
-    width: 94%;
-    max-width: 500px;
-    margin: auto;
-    padding: 18px 0 40px;
+
+    width: 100%;
+    max-width: 520px;
+
+    margin: 0 auto;
+
+    padding: 15px 12px 35px;
 }
 
-.header {
-    margin-top: 15px;
+/* ==============================
+   HEADER
+================================ */
+
+.panel-header {
+
     padding: 20px;
+
     border-radius: 22px;
-    background: rgba(10,7,30,.82);
-    border: 1px solid #743cff;
-    box-shadow: 0 0 25px #673cff44;
+
+    background: var(--card);
+
+    border: 1px solid rgba(255, 0, 51, .6);
+
+    box-shadow:
+        0 0 25px rgba(255, 0, 51, .14);
+
     text-align: center;
 }
 
-.header h1 {
-    font-size: 30px;
-    text-shadow: 0 0 15px #8d62ff;
+.panel-title {
+
+    font-size: 27px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 8px var(--red),
+        0 0 20px rgba(255, 0, 51, .6);
 }
 
-.header p {
-    color: #aaa;
-    margin-top: 6px;
+.panel-title span {
+    color: var(--red);
 }
 
-.status {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 7px 15px;
-    border-radius: 20px;
+.panel-subtitle {
+
+    margin-top: 7px;
+
+    color: #988d8f;
+
     font-size: 12px;
-    background: #00c85322;
-    color: #55ff9b;
-    border: 1px solid #00c853;
 }
+
+.online {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 13px;
+
+    padding: 7px 13px;
+
+    border-radius: 30px;
+
+    color: #ff6b82;
+
+    background: rgba(255, 0, 51, .08);
+
+    border: 1px solid rgba(255, 0, 51, .35);
+
+    font-size: 11px;
+}
+
+.online-dot {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--red);
+
+    box-shadow:
+        0 0 8px var(--red);
+}
+
+/* ==============================
+   SEÇÕES
+================================ */
 
 .section {
-    margin-top: 15px;
-    padding: 17px;
+
+    margin-top: 13px;
+
+    padding: 16px;
+
     border-radius: 20px;
-    background: rgba(7,5,24,.86);
-    border: 1px solid #432580;
+
+    background: var(--card);
+
+    border: 1px solid rgba(255, 0, 51, .22);
+
+    box-shadow:
+        0 0 20px rgba(255, 0, 51, .05);
 }
 
 .section-title {
-    margin-bottom: 14px;
-    color: #c5a8ff;
-    font-weight: bold;
+
+    margin-bottom: 13px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
 }
 
+.section-title span {
+    color: var(--red);
+}
+
+/* ==============================
+   OPÇÕES
+================================ */
+
 .option {
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
+    gap: 15px;
+
     padding: 13px;
-    margin-bottom: 9px;
+
+    margin-bottom: 8px;
+
     border-radius: 13px;
-    background: #ffffff08;
-    border: 1px solid #ffffff0b;
+
+    background: rgba(255, 255, 255, .025);
+
+    border: 1px solid rgba(255, 255, 255, .035);
+
+    transition: .2s;
 }
 
 .option:last-child {
     margin-bottom: 0;
 }
 
+.option:active {
+    background: rgba(255, 0, 51, .08);
+}
+
 .option-name {
-    font-weight: bold;
+
+    font-size: 14px;
+
+    font-weight: 700;
 }
 
-.option-desc {
-    color: #777;
-    font-size: 10px;
+.option-description {
+
     margin-top: 3px;
+
+    color: #776d6f;
+
+    font-size: 10px;
 }
 
-/* SWITCH */
+/* ==============================
+   SWITCH
+================================ */
+
 .switch {
+
     position: relative;
-    width: 48px;
-    height: 25px;
+
+    width: 49px;
+    height: 27px;
+
+    flex-shrink: 0;
 }
 
 .switch input {
@@ -203,117 +454,241 @@ button {
 }
 
 .slider {
+
     position: absolute;
+
     inset: 0;
+
     border-radius: 30px;
-    background: #292333;
-    transition: .3s;
+
+    background: #211518;
+
+    border: 1px solid #3a2428;
+
+    transition: .25s;
 }
 
 .slider::before {
+
     content: "";
+
     position: absolute;
+
     width: 19px;
     height: 19px;
+
     left: 3px;
     top: 3px;
+
     border-radius: 50%;
-    background: #aaa;
-    transition: .3s;
+
+    background: #81777a;
+
+    transition: .25s;
 }
 
 .switch input:checked + .slider {
-    background: #713cff;
-    box-shadow: 0 0 15px #713cff;
+
+    background: rgba(255, 0, 51, .35);
+
+    border-color: var(--red);
+
+    box-shadow:
+        0 0 13px rgba(255, 0, 51, .5);
 }
 
 .switch input:checked + .slider::before {
-    transform: translateX(23px);
-    background: white;
+
+    transform: translateX(22px);
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 10px var(--red);
 }
 
-/* FOV */
-.range-box {
-    margin-top: 15px;
+/* ==============================
+   FOV
+================================ */
+
+.fov-container {
+
+    padding: 14px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, .025);
 }
 
-input[type="range"] {
-    width: 100%;
-    margin: 12px 0;
-    accent-color: #814cff;
-}
+.fov-header {
 
-.fov-value {
-    text-align: center;
-    color: #c5a8ff;
-}
-
-/* CORES */
-.colors {
     display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
 }
 
-.color {
-    width: 35px;
-    height: 35px;
+#fovValue {
+    color: var(--red);
+
+    font-weight: 900;
+}
+
+.fov-range {
+
+    width: 100%;
+
+    appearance: none;
+
+    height: 5px;
+
+    border-radius: 10px;
+
+    background: #30151a;
+
+    outline: none;
+}
+
+.fov-range::-webkit-slider-thumb {
+
+    appearance: none;
+
+    width: 19px;
+    height: 19px;
+
     border-radius: 50%;
-    border: 2px solid white;
+
+    background: var(--red);
+
+    box-shadow:
+        0 0 12px var(--red);
+
     cursor: pointer;
 }
 
-.purple { background: #7b3cff; }
-.blue { background: #00bfff; }
-.red { background: #ff315c; }
-.green { background: #00e676; }
-.gold { background: #ffc400; }
+.fov-range::-moz-range-thumb {
+
+    width: 19px;
+    height: 19px;
+
+    border-radius: 50%;
+
+    background: var(--red);
+
+    border: none;
+}
+
+/* ==============================
+   STATUS
+================================ */
+
+.info-box {
+
+    margin-top: 13px;
+
+    padding: 13px;
+
+    border-radius: 13px;
+
+    background: rgba(255, 0, 51, .05);
+
+    border: 1px solid rgba(255, 0, 51, .15);
+
+    color: #a99a9c;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+/* ==============================
+   FOOTER
+================================ */
 
 .footer {
+
+    padding: 20px 5px;
+
     text-align: center;
-    margin-top: 20px;
-    color: #777;
-    font-size: 11px;
+
+    color: #5f5557;
+
+    font-size: 10px;
+
+    line-height: 1.6;
 }
 
-/* RESPONSIVO */
-@media(max-width:380px) {
-    .header h1 {
-        font-size: 25px;
+/* ==============================
+   MOBILE
+================================ */
+
+@media (max-width: 360px) {
+
+    .panel-title {
+        font-size: 23px;
     }
 
-    .panel {
-        width: 96%;
+    .section {
+        padding: 13px;
+    }
+
+    .option {
+        padding: 11px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
-<div class="login-screen" id="loginScreen">
+<!-- FUNDO -->
+<div class="space" id="space"></div>
 
-    <div class="login-box">
 
-        <div class="logo">AIM HEAD</div>
+<!-- ==========================
+     LOGIN
+=========================== -->
+
+<div id="loginPage">
+
+    <div class="login-card">
+
+        <div class="logo">
+            AIM <span>HEAD</span>
+        </div>
 
         <div class="creator">
-            Criado por <b>SilvaX</b>
+            PAINEL FUTURISTA • CRIADOR SILVAX
         </div>
 
         <input
-            type="password"
             id="keyInput"
-            placeholder="Digite sua Key"
+            class="key-input"
+            type="password"
+            inputmode="numeric"
+            placeholder="DIGITE SUA KEY"
+            autocomplete="off"
         >
 
-        <button class="login-btn" onclick="login()">
-            ENTRAR NO PAINEL
+        <button
+            class="login-button"
+            id="loginButton"
+            type="button"
+        >
+            ENTRAR
         </button>
 
-        <div class="error" id="error">
-            Key inválida.
+        <div
+            id="loginError"
+            class="login-error"
+        >
+            KEY INCORRETA
         </div>
 
     </div>
@@ -321,264 +696,433 @@ input[type="range"] {
 </div>
 
 
-<!-- PAINEL -->
-<main class="panel" id="panel">
+<!-- ==========================
+     PAINEL
+=========================== -->
 
-    <header class="header">
+<main id="panelPage">
 
-        <h1>⚡ PAINEL AIM HEAD</h1>
+    <header class="panel-header">
 
-        <p>Galaxy Interface • SilvaX</p>
+        <div class="panel-title">
+            PAINEL <span>AIM HEAD</span>
+        </div>
 
-        <span class="status">
-            ● SISTEMA ONLINE
-        </span>
+        <div class="panel-subtitle">
+            GALAXY RED EDITION • SILVAX
+        </div>
+
+        <div class="online">
+
+            <span class="online-dot"></span>
+
+            SISTEMA ONLINE
+
+        </div>
 
     </header>
 
 
-    <!-- CONTROLES VISUAIS -->
+    <!-- CONTROLES -->
+
     <section class="section">
 
         <div class="section-title">
-            🎯 CONTROLES
-        </div>
-
-        <div class="option">
-            <div>
-                <div class="option-name">Aimbot</div>
-                <div class="option-desc">Protótipo visual</div>
-            </div>
-
-            <label class="switch">
-                <input type="checkbox">
-                <span class="slider"></span>
-            </label>
+            🎯 <span>CONTROLES</span>
         </div>
 
 
         <div class="option">
+
             <div>
-                <div class="option-name">No Recoil</div>
-                <div class="option-desc">Protótipo visual</div>
+                <div class="option-name">
+                    Aimbot
+                </div>
+
+                <div class="option-description">
+                    Interface demonstrativa
+                </div>
             </div>
 
             <label class="switch">
+
                 <input type="checkbox">
+
                 <span class="slider"></span>
+
             </label>
+
         </div>
 
 
         <div class="option">
+
             <div>
-                <div class="option-name">Aim FOV</div>
-                <div class="option-desc">Ajuste visual</div>
+                <div class="option-name">
+                    No Recoil
+                </div>
+
+                <div class="option-description">
+                    Interface demonstrativa
+                </div>
             </div>
 
             <label class="switch">
+
                 <input type="checkbox">
+
                 <span class="slider"></span>
+
             </label>
+
+        </div>
+
+
+        <div class="option">
+
+            <div>
+                <div class="option-name">
+                    Aim FOV
+                </div>
+
+                <div class="option-description">
+                    Ajuste visual
+                </div>
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox">
+
+                <span class="slider"></span>
+
+            </label>
+
         </div>
 
     </section>
 
 
-    <!-- ESP VISUAL -->
+    <!-- VISUAL -->
+
     <section class="section">
 
         <div class="section-title">
-            👁️ VISUALIZAÇÃO
-        </div>
-
-        <div class="option">
-            <div class="option-name">ESP Line</div>
-
-            <label class="switch">
-                <input type="checkbox">
-                <span class="slider"></span>
-            </label>
+            👁️ <span>VISUAL</span>
         </div>
 
 
         <div class="option">
-            <div class="option-name">ESP Box</div>
+
+            <div class="option-name">
+                ESP Line
+            </div>
 
             <label class="switch">
+
                 <input type="checkbox">
+
                 <span class="slider"></span>
+
             </label>
+
         </div>
 
 
         <div class="option">
-            <div class="option-name">ESP Skeleton</div>
+
+            <div class="option-name">
+                ESP Box
+            </div>
 
             <label class="switch">
+
                 <input type="checkbox">
+
                 <span class="slider"></span>
+
             </label>
+
         </div>
 
 
         <div class="option">
-            <div class="option-name">ESP Name</div>
+
+            <div class="option-name">
+                ESP Skeleton
+            </div>
 
             <label class="switch">
+
                 <input type="checkbox">
+
                 <span class="slider"></span>
+
             </label>
+
         </div>
 
 
         <div class="option">
-            <div class="option-name">Wall Vision</div>
+
+            <div class="option-name">
+                ESP Name
+            </div>
 
             <label class="switch">
+
                 <input type="checkbox">
+
                 <span class="slider"></span>
+
             </label>
+
+        </div>
+
+
+        <div class="option">
+
+            <div class="option-name">
+                Wall Vision
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox">
+
+                <span class="slider"></span>
+
+            </label>
+
         </div>
 
     </section>
 
 
     <!-- FOV -->
+
     <section class="section">
 
         <div class="section-title">
-            🔭 AIM FOV
+            🔭 <span>FOV</span>
         </div>
 
-        <div class="range-box">
+        <div class="fov-container">
+
+            <div class="fov-header">
+
+                <span>
+                    Intensidade visual
+                </span>
+
+                <span id="fovValue">
+                    90°
+                </span>
+
+            </div>
 
             <input
+                id="fovRange"
+                class="fov-range"
                 type="range"
                 min="1"
                 max="180"
                 value="90"
-                id="fov"
             >
 
-            <div class="fov-value">
-                FOV: <span id="fovValue">90</span>°
-            </div>
-
         </div>
 
     </section>
 
 
-    <!-- CORES -->
-    <section class="section">
+    <!-- INFORMAÇÃO -->
 
-        <div class="section-title">
-            🎨 COR DO PAINEL
-        </div>
+    <div class="info-box">
 
-        <div class="colors">
+        PAINEL AIM HEAD • SILVAX<br>
 
-            <div
-                class="color purple"
-                onclick="changeColor('#7b3cff')">
-            </div>
+        Interface visual demonstrativa.
+        Os controles não possuem integração
+        com jogos ou processos externos.
 
-            <div
-                class="color blue"
-                onclick="changeColor('#00bfff')">
-            </div>
-
-            <div
-                class="color red"
-                onclick="changeColor('#ff315c')">
-            </div>
-
-            <div
-                class="color green"
-                onclick="changeColor('#00e676')">
-            </div>
-
-            <div
-                class="color gold"
-                onclick="changeColor('#ffc400')">
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <div class="footer">
-        AIM HEAD • SilvaX<br>
-        Interface demonstrativa — sem integração com o jogo
     </div>
+
+
+    <footer class="footer">
+
+        AIM HEAD © 2026<br>
+        GALAXY RED EDITION
+
+    </footer>
 
 </main>
 
 
 <script>
 
-/* LOGIN */
-function login() {
+/* ==============================
+   ESTRELAS
+================================ */
 
-    const key = document.getElementById("keyInput").value;
-    const error = document.getElementById("error");
+(function createStars() {
+
+    const space = document.getElementById("space");
+
+    if (!space) return;
+
+    for (let i = 0; i < 100; i++) {
+
+        const star = document.createElement("div");
+
+        star.className = "star";
+
+        star.style.left =
+            Math.random() * 100 + "%";
+
+        star.style.top =
+            Math.random() * 100 + "%";
+
+        star.style.animationDelay =
+            Math.random() * 8 + "s";
+
+        star.style.animationDuration =
+            (5 + Math.random() * 8) + "s";
+
+        space.appendChild(star);
+    }
+
+})();
+
+
+/* ==============================
+   ELEMENTOS
+================================ */
+
+const loginPage =
+    document.getElementById("loginPage");
+
+const panelPage =
+    document.getElementById("panelPage");
+
+const keyInput =
+    document.getElementById("keyInput");
+
+const loginButton =
+    document.getElementById("loginButton");
+
+const loginError =
+    document.getElementById("loginError");
+
+const fovRange =
+    document.getElementById("fovRange");
+
+const fovValue =
+    document.getElementById("fovValue");
+
+
+/* ==============================
+   LOGIN
+================================ */
+
+function doLogin() {
+
+    const key =
+        keyInput.value.trim();
 
     if (key === "01") {
 
-        document.getElementById("loginScreen").style.display = "none";
-        document.getElementById("panel").style.display = "block";
+        loginPage.style.display = "none";
+
+        panelPage.style.display = "block";
+
+        loginError.style.display = "none";
+
+        document.body.style.overflowX = "hidden";
 
     } else {
 
-        error.style.display = "block";
+        loginError.style.display = "block";
+
+        keyInput.value = "";
+
+        keyInput.focus();
 
     }
-}
-
-
-/* FOV */
-const fov = document.getElementById("fov");
-const fovValue = document.getElementById("fovValue");
-
-fov.addEventListener("input", function() {
-    fovValue.textContent = this.value;
-});
-
-
-/* TROCAR COR */
-function changeColor(color) {
-
-    document.documentElement.style.setProperty(
-        "--main-color",
-        color
-    );
-
-    document.querySelectorAll(".section").forEach(section => {
-        section.style.borderColor = color + "88";
-    });
-
-    document.querySelector(".header").style.borderColor = color;
-
-    document.querySelector(".logo").style.color = color;
 
 }
 
 
-/* ENTER NO LOGIN */
-document.getElementById("keyInput").addEventListener(
+/* BOTÃO */
+
+loginButton.addEventListener(
+    "click",
+    doLogin
+);
+
+
+/* ENTER */
+
+keyInput.addEventListener(
     "keydown",
     function(event) {
 
         if (event.key === "Enter") {
-            login();
+
+            event.preventDefault();
+
+            doLogin();
+
         }
 
+    }
+);
+
+
+/* ==============================
+   FOV
+================================ */
+
+function updateFov() {
+
+    fovValue.textContent =
+        fovRange.value + "°";
+
+}
+
+fovRange.addEventListener(
+    "input",
+    updateFov
+);
+
+
+/* ==============================
+   PREVENIR ZOOM DUPLO TOQUE
+================================ */
+
+let lastTouch = 0;
+
+document.addEventListener(
+    "touchend",
+    function(event) {
+
+        const now =
+            Date.now();
+
+        if (now - lastTouch <= 300) {
+
+            event.preventDefault();
+
+        }
+
+        lastTouch = now;
+
+    },
+    {
+        passive: false
     }
 );
 
 </script>
 
 </body>
-                  </html>
+    </html>
