@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel AIM HEAD</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, #6b00ff55, transparent 30%),
+        radial-gradient(circle at 80% 70%, #00eaff44, transparent 30%),
+        linear-gradient(135deg, #03000b, #090020, #02030b);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ESTRELAS */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#8b5cff 1px, transparent 1px);
+    background-size: 55px 55px, 90px 90px;
+    opacity: .35;
+    animation: stars 20s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-90px); }
+}
+
+/* LOGIN */
+.login-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    background: rgba(1,0,10,.88);
+    backdrop-filter: blur(12px);
+}
+
+.login-box {
+    width: 90%;
+    max-width: 380px;
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    background: rgba(10,7,30,.85);
+    border: 1px solid #8b5cff;
+    box-shadow: 0 0 35px #6d35ff66;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 900;
+    color: #a879ff;
+    text-shadow: 0 0 20px #7c35ff;
+    margin-bottom: 8px;
+}
+
+.creator {
+    color: #aaa;
+    margin-bottom: 28px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #7040d8;
+    border-radius: 12px;
+    outline: none;
+    background: #05030d;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(90deg, #632cff, #00bfff);
+    box-shadow: 0 0 20px #633cff66;
+}
+
+.error {
+    color: #ff4f75;
+    margin-top: 12px;
+    display: none;
+}
+
+/* PAINEL */
+.panel {
+    display: none;
+    width: 94%;
+    max-width: 500px;
+    margin: auto;
+    padding: 18px 0 40px;
+}
+
+.header {
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 22px;
+    background: rgba(10,7,30,.82);
+    border: 1px solid #743cff;
+    box-shadow: 0 0 25px #673cff44;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 30px;
+    text-shadow: 0 0 15px #8d62ff;
+}
+
+.header p {
+    color: #aaa;
+    margin-top: 6px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #00c85322;
+    color: #55ff9b;
+    border: 1px solid #00c853;
+}
+
+.section {
+    margin-top: 15px;
+    padding: 17px;
+    border-radius: 20px;
+    background: rgba(7,5,24,.86);
+    border: 1px solid #432580;
+}
+
+.section-title {
+    margin-bottom: 14px;
+    color: #c5a8ff;
+    font-weight: bold;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px;
+    margin-bottom: 9px;
+    border-radius: 13px;
+    background: #ffffff08;
+    border: 1px solid #ffffff0b;
+}
+
+.option:last-child {
+    margin-bottom: 0;
+}
+
+.option-name {
+    font-weight: bold;
+}
+
+.option-desc {
+    color: #777;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+/* SWITCH */
+.switch {
+    position: relative;
+    width: 48px;
+    height: 25px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #292333;
+    transition: .3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #aaa;
+    transition: .3s;
+}
+
+.switch input:checked + .slider {
+    background: #713cff;
+    box-shadow: 0 0 15px #713cff;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(23px);
+    background: white;
+}
+
+/* FOV */
+.range-box {
+    margin-top: 15px;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 12px 0;
+    accent-color: #814cff;
+}
+
+.fov-value {
+    text-align: center;
+    color: #c5a8ff;
+}
+
+/* CORES */
+.colors {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.color {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid white;
+    cursor: pointer;
+}
+
+.purple { background: #7b3cff; }
+.blue { background: #00bfff; }
+.red { background: #ff315c; }
+.green { background: #00e676; }
+.gold { background: #ffc400; }
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #777;
+    font-size: 11px;
+}
+
+/* RESPONSIVO */
+@media(max-width:380px) {
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .panel {
+        width: 96%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+
+    <div class="login-box">
+
+        <div class="logo">AIM HEAD</div>
+
+        <div class="creator">
+            Criado por <b>SilvaX</b>
+        </div>
+
+        <input
+            type="password"
+            id="keyInput"
+            placeholder="Digite sua Key"
+        >
+
+        <button class="login-btn" onclick="login()">
+            ENTRAR NO PAINEL
+        </button>
+
+        <div class="error" id="error">
+            Key inválida.
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PAINEL -->
+<main class="panel" id="panel">
+
+    <header class="header">
+
+        <h1>⚡ PAINEL AIM HEAD</h1>
+
+        <p>Galaxy Interface • SilvaX</p>
+
+        <span class="status">
+            ● SISTEMA ONLINE
+        </span>
+
+    </header>
+
+
+    <!-- CONTROLES VISUAIS -->
+    <section class="section">
+
+        <div class="section-title">
+            🎯 CONTROLES
+        </div>
+
+        <div class="option">
+            <div>
+                <div class="option-name">Aimbot</div>
+                <div class="option-desc">Protótipo visual</div>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+
+        <div class="option">
+            <div>
+                <div class="option-name">No Recoil</div>
+                <div class="option-desc">Protótipo visual</div>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+
+        <div class="option">
+            <div>
+                <div class="option-name">Aim FOV</div>
+                <div class="option-desc">Ajuste visual</div>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+    </section>
+
+
+    <!-- ESP VISUAL -->
+    <section class="section">
+
+        <div class="section-title">
+            👁️ VISUALIZAÇÃO
+        </div>
+
+        <div class="option">
+            <div class="option-name">ESP Line</div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+
+        <div class="option">
+            <div class="option-name">ESP Box</div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+
+        <div class="option">
+            <div class="option-name">ESP Skeleton</div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+
+        <div class="option">
+            <div class="option-name">ESP Name</div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+
+        <div class="option">
+            <div class="option-name">Wall Vision</div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+    </section>
+
+
+    <!-- FOV -->
+    <section class="section">
+
+        <div class="section-title">
+            🔭 AIM FOV
+        </div>
+
+        <div class="range-box">
+
+            <input
+                type="range"
+                min="1"
+                max="180"
+                value="90"
+                id="fov"
+            >
+
+            <div class="fov-value">
+                FOV: <span id="fovValue">90</span>°
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CORES -->
+    <section class="section">
+
+        <div class="section-title">
+            🎨 COR DO PAINEL
+        </div>
+
+        <div class="colors">
+
+            <div
+                class="color purple"
+                onclick="changeColor('#7b3cff')">
+            </div>
+
+            <div
+                class="color blue"
+                onclick="changeColor('#00bfff')">
+            </div>
+
+            <div
+                class="color red"
+                onclick="changeColor('#ff315c')">
+            </div>
+
+            <div
+                class="color green"
+                onclick="changeColor('#00e676')">
+            </div>
+
+            <div
+                class="color gold"
+                onclick="changeColor('#ffc400')">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="footer">
+        AIM HEAD • SilvaX<br>
+        Interface demonstrativa — sem integração com o jogo
+    </div>
+
+</main>
+
+
+<script>
+
+/* LOGIN */
+function login() {
+
+    const key = document.getElementById("keyInput").value;
+    const error = document.getElementById("error");
+
+    if (key === "01") {
+
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+
+    } else {
+
+        error.style.display = "block";
+
+    }
+}
+
+
+/* FOV */
+const fov = document.getElementById("fov");
+const fovValue = document.getElementById("fovValue");
+
+fov.addEventListener("input", function() {
+    fovValue.textContent = this.value;
+});
+
+
+/* TROCAR COR */
+function changeColor(color) {
+
+    document.documentElement.style.setProperty(
+        "--main-color",
+        color
+    );
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.style.borderColor = color + "88";
+    });
+
+    document.querySelector(".header").style.borderColor = color;
+
+    document.querySelector(".logo").style.color = color;
+
+}
+
+
+/* ENTER NO LOGIN */
+document.getElementById("keyInput").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            login();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+                  </html>
