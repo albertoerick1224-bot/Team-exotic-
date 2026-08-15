@@ -2,598 +2,422 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
->
-
-<meta name="theme-color" content="#080000">
-
-<title>PAINEL AIM HEAD • EXOTIC LINOX</title>
+<title>EXOTIC LINOX • AIM HEAD</title>
 
 <style>
-:root {
-    --red: #ff0033;
-    --red2: #ff1744;
-    --dark: #050000;
-    --card: rgba(20, 0, 3, 0.88);
-    --text: #ffffff;
-    --muted: #a99a9c;
+:root{
+    --red:#ff0033;
+    --red2:#b80024;
+    --bg:#030000;
+    --card:rgba(20,0,3,.92);
+    --text:#fff;
+    --muted:#95898b;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
 }
 
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-}
-
-body {
+body{
+    min-height:100vh;
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
     background:
-        radial-gradient(
-            circle at 20% 10%,
-            rgba(255, 0, 51, .22),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 80% 90%,
-            rgba(180, 0, 30, .18),
-            transparent 30%
-        ),
-        linear-gradient(
-            135deg,
-            #020000,
-            #100003,
-            #030000
-        );
-
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    overflow-x: hidden;
+      radial-gradient(circle at 20% 10%,rgba(255,0,51,.25),transparent 28%),
+      radial-gradient(circle at 85% 85%,rgba(180,0,30,.20),transparent 30%),
+      linear-gradient(135deg,#010000,#160004,#020000);
+    overflow-x:hidden;
 }
 
-/* ESTRELAS */
-
-.space {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden;
+#stars{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
 }
 
-.star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: #ffffff;
-    border-radius: 50%;
-    opacity: .7;
-    animation: moveStar 8s linear infinite;
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:white;
+    opacity:.7;
+    animation:fall linear infinite;
 }
 
-@keyframes moveStar {
-    0% {
-        transform: translateY(0);
-        opacity: .2;
+@keyframes fall{
+    from{
+        transform:translateY(-20px);
+        opacity:0;
     }
-
-    50% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(110vh);
-        opacity: .1;
+    30%{opacity:1}
+    to{
+        transform:translateY(105vh);
+        opacity:0;
     }
 }
 
 /* LOGIN */
 
-#loginPage {
-    position: fixed;
-    inset: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(255, 0, 40, .12),
-            rgba(0, 0, 0, .95)
-        );
-
-    backdrop-filter: blur(8px);
-
-    z-index: 100;
+#login{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:rgba(0,0,0,.88);
+    backdrop-filter:blur(10px);
 }
 
-.login-card {
-    width: 100%;
-    max-width: 390px;
-
-    padding: 30px 22px;
-
-    text-align: center;
-
-    background: rgba(10, 0, 2, .94);
-
-    border: 1px solid rgba(255, 0, 51, .65);
-
-    border-radius: 24px;
-
-    box-shadow:
-        0 0 15px rgba(255, 0, 51, .25),
-        0 0 70px rgba(255, 0, 51, .12);
+.login-box{
+    width:100%;
+    max-width:390px;
+    padding:30px 22px;
+    text-align:center;
+    border:1px solid rgba(255,0,51,.65);
+    border-radius:25px;
+    background:rgba(9,0,2,.96);
+    box-shadow:0 0 50px rgba(255,0,51,.18);
 }
 
-.logo {
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: 3px;
-
-    color: #ffffff;
-
-    text-shadow:
-        0 0 8px var(--red),
-        0 0 25px var(--red);
+.logo{
+    font-size:34px;
+    font-weight:900;
+    letter-spacing:3px;
+    text-shadow:0 0 10px var(--red),0 0 25px var(--red);
 }
 
-.logo span {
-    color: var(--red);
+.logo span{
+    color:var(--red);
 }
 
-.creator {
-    margin-top: 8px;
-    margin-bottom: 28px;
-
-    color: var(--muted);
-    font-size: 13px;
+.creator{
+    margin:9px 0 25px;
+    color:var(--muted);
+    font-size:12px;
 }
 
-.key-input {
-    width: 100%;
-
-    padding: 15px;
-
-    border-radius: 12px;
-
-    border: 1px solid rgba(255, 0, 51, .5);
-
-    outline: none;
-
-    background: #080000;
-
-    color: #ffffff;
-
-    text-align: center;
-
-    font-size: 16px;
-
-    margin-bottom: 13px;
+input[type=password]{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #4b111b;
+    background:#070000;
+    color:white;
+    outline:none;
+    text-align:center;
+    font-size:16px;
 }
 
-.key-input:focus {
-    border-color: var(--red);
-
-    box-shadow:
-        0 0 15px rgba(255, 0, 51, .25);
+input[type=password]:focus{
+    border-color:var(--red);
+    box-shadow:0 0 15px rgba(255,0,51,.25);
 }
 
-.login-button {
-    width: 100%;
-
-    padding: 15px;
-
-    border: none;
-    border-radius: 12px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #b00024,
-            #ff0033,
-            #b00024
-        );
-
-    color: #ffffff;
-
-    font-size: 14px;
-    font-weight: 900;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 0 20px rgba(255, 0, 51, .3);
+.btn{
+    width:100%;
+    padding:14px;
+    margin-top:12px;
+    border:0;
+    border-radius:12px;
+    color:white;
+    background:linear-gradient(90deg,var(--red2),var(--red),var(--red2));
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 0 18px rgba(255,0,51,.25);
 }
 
-.login-button:active {
-    transform: scale(.98);
+#error{
+    display:none;
+    margin-top:12px;
+    color:#ff6178;
+    font-size:12px;
 }
 
-.login-error {
-    display: none;
+/* PANEL */
 
-    margin-top: 12px;
-
-    color: #ff526e;
-
-    font-size: 13px;
+#panel{
+    display:none;
+    width:100%;
+    max-width:520px;
+    margin:auto;
+    padding:15px 12px 35px;
 }
 
-/* PAINEL */
-
-#panelPage {
-    display: none;
-
-    width: 100%;
-    max-width: 520px;
-
-    margin: 0 auto;
-
-    padding: 15px 12px 35px;
+.header,
+.section{
+    border:1px solid rgba(255,0,51,.30);
+    background:var(--card);
+    box-shadow:0 0 25px rgba(255,0,51,.07);
 }
 
-/* HEADER */
-
-.panel-header {
-    padding: 20px;
-
-    border-radius: 22px;
-
-    background: var(--card);
-
-    border: 1px solid rgba(255, 0, 51, .6);
-
-    box-shadow:
-        0 0 25px rgba(255, 0, 51, .14);
-
-    text-align: center;
+.header{
+    padding:21px;
+    border-radius:22px;
+    text-align:center;
 }
 
-.panel-title {
-    font-size: 27px;
-
-    font-weight: 900;
-
-    letter-spacing: 1px;
-
-    text-shadow:
-        0 0 8px var(--red),
-        0 0 20px rgba(255, 0, 51, .6);
+.title{
+    font-size:27px;
+    font-weight:900;
+    text-shadow:0 0 9px var(--red),0 0 20px var(--red);
 }
 
-.panel-title span {
-    color: var(--red);
+.title span{
+    color:var(--red);
 }
 
-.panel-subtitle {
-    margin-top: 7px;
-
-    color: #988d8f;
-
-    font-size: 12px;
+.subtitle{
+    margin-top:7px;
+    color:var(--muted);
+    font-size:11px;
 }
 
-.online {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 6px;
-
-    margin-top: 13px;
-
-    padding: 7px 13px;
-
-    border-radius: 30px;
-
-    color: #ff6b82;
-
-    background: rgba(255, 0, 51, .08);
-
-    border: 1px solid rgba(255, 0, 51, .35);
-
-    font-size: 11px;
+.online{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:13px;
+    padding:7px 13px;
+    border-radius:30px;
+    border:1px solid rgba(255,0,51,.35);
+    color:#ff7085;
+    font-size:10px;
 }
 
-.online-dot {
-    width: 7px;
-    height: 7px;
-
-    border-radius: 50%;
-
-    background: var(--red);
-
-    box-shadow:
-        0 0 8px var(--red);
+.dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--red);
+    box-shadow:0 0 9px var(--red);
 }
 
 /* SEÇÕES */
 
-.section {
-    margin-top: 13px;
-
-    padding: 16px;
-
-    border-radius: 20px;
-
-    background: var(--card);
-
-    border: 1px solid rgba(255, 0, 51, .22);
-
-    box-shadow:
-        0 0 20px rgba(255, 0, 51, .05);
+.section{
+    margin-top:13px;
+    padding:16px;
+    border-radius:20px;
 }
 
-.section-title {
-    margin-bottom: 13px;
-
-    color: #ffffff;
-
-    font-size: 13px;
-
-    font-weight: 900;
-
-    letter-spacing: 1px;
+.section-title{
+    margin-bottom:13px;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:1px;
 }
 
-.section-title span {
-    color: var(--red);
+.section-title span{
+    color:var(--red);
 }
 
-/* OPÇÕES */
-
-.option {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 15px;
-
-    padding: 13px;
-
-    margin-bottom: 8px;
-
-    border-radius: 13px;
-
-    background: rgba(255, 255, 255, .025);
-
-    border: 1px solid rgba(255, 255, 255, .035);
-
-    transition: .2s;
+.option{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:13px;
+    margin-bottom:8px;
+    border-radius:13px;
+    background:rgba(255,255,255,.025);
 }
 
-.option:last-child {
-    margin-bottom: 0;
+.option:last-child{
+    margin-bottom:0;
 }
 
-.option:active {
-    background: rgba(255, 0, 51, .08);
+.name{
+    font-size:14px;
+    font-weight:700;
 }
 
-.option-name {
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.option-description {
-    margin-top: 3px;
-
-    color: #776d6f;
-
-    font-size: 10px;
+.desc{
+    margin-top:3px;
+    color:#716568;
+    font-size:9px;
 }
 
 /* SWITCH */
 
-.switch {
-    position: relative;
-
-    width: 49px;
-    height: 27px;
-
-    flex-shrink: 0;
+.switch{
+    position:relative;
+    width:49px;
+    height:27px;
+    flex-shrink:0;
 }
 
-.switch input {
-    display: none;
+.switch input{
+    display:none;
 }
 
-.slider {
-    position: absolute;
-
-    inset: 0;
-
-    border-radius: 30px;
-
-    background: #211518;
-
-    border: 1px solid #3a2428;
-
-    transition: .25s;
+.slider{
+    position:absolute;
+    inset:0;
+    border-radius:30px;
+    background:#241519;
+    border:1px solid #422329;
+    transition:.25s;
 }
 
-.slider::before {
-    content: "";
-
-    position: absolute;
-
-    width: 19px;
-    height: 19px;
-
-    left: 3px;
-    top: 3px;
-
-    border-radius: 50%;
-
-    background: #81777a;
-
-    transition: .25s;
+.slider:before{
+    content:"";
+    position:absolute;
+    width:19px;
+    height:19px;
+    top:3px;
+    left:3px;
+    border-radius:50%;
+    background:#81777a;
+    transition:.25s;
 }
 
-.switch input:checked + .slider {
-    background: rgba(255, 0, 51, .35);
-
-    border-color: var(--red);
-
-    box-shadow:
-        0 0 13px rgba(255, 0, 51, .5);
+.switch input:checked + .slider{
+    background:rgba(255,0,51,.35);
+    border-color:var(--red);
+    box-shadow:0 0 13px rgba(255,0,51,.5);
 }
 
-.switch input:checked + .slider::before {
-    transform: translateX(22px);
+.switch input:checked + .slider:before{
+    transform:translateX(22px);
+    background:white;
+    box-shadow:0 0 10px var(--red);
+}
 
-    background: #ffffff;
+/* JOGOS */
 
-    box-shadow:
-        0 0 10px var(--red);
+.game{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+    margin-bottom:9px;
+    border:1px solid rgba(255,0,51,.16);
+    border-radius:15px;
+    background:rgba(255,0,51,.035);
+}
+
+.game:last-child{
+    margin-bottom:0;
+}
+
+.game-icon{
+    width:45px;
+    height:45px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    background:linear-gradient(145deg,#30000a,#090000);
+    border:1px solid rgba(255,0,51,.35);
+    font-size:21px;
+}
+
+.game-info{
+    flex:1;
+}
+
+.game-name{
+    font-size:13px;
+    font-weight:900;
+}
+
+.game-status{
+    margin-top:4px;
+    color:#777;
+    font-size:9px;
+}
+
+.launch{
+    width:auto;
+    margin:0;
+    padding:10px 13px;
+    font-size:10px;
 }
 
 /* FOV */
 
-.fov-container {
-    padding: 14px;
-
-    border-radius: 14px;
-
-    background: rgba(255, 255, 255, .025);
+.fov-box{
+    padding:14px;
+    border-radius:14px;
+    background:rgba(255,255,255,.025);
 }
 
-.fov-header {
-    display: flex;
-
-    justify-content: space-between;
-
-    margin-bottom: 10px;
-
-    font-size: 13px;
+.fov-head{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    margin-bottom:10px;
 }
 
-#fovValue {
-    color: var(--red);
-
-    font-weight: 900;
+#fovValue{
+    color:var(--red);
+    font-weight:900;
 }
 
-.fov-range {
-    width: 100%;
-
-    appearance: none;
-
-    height: 5px;
-
-    border-radius: 10px;
-
-    background: #30151a;
-
-    outline: none;
+input[type=range]{
+    width:100%;
+    accent-color:var(--red);
 }
 
-.fov-range::-webkit-slider-thumb {
-    appearance: none;
+/* AVISO */
 
-    width: 19px;
-    height: 19px;
-
-    border-radius: 50%;
-
-    background: var(--red);
-
-    box-shadow:
-        0 0 12px var(--red);
-
-    cursor: pointer;
+.notice{
+    margin-top:13px;
+    padding:13px;
+    border-radius:13px;
+    background:rgba(255,0,51,.045);
+    border:1px solid rgba(255,0,51,.12);
+    text-align:center;
+    color:#9a8e90;
+    font-size:9px;
+    line-height:1.6;
 }
 
-.fov-range::-moz-range-thumb {
-    width: 19px;
-    height: 19px;
-
-    border-radius: 50%;
-
-    background: var(--red);
-
-    border: none;
+#message{
+    display:none;
+    margin-top:12px;
+    padding:11px;
+    border-radius:10px;
+    text-align:center;
+    background:rgba(255,0,51,.08);
+    border:1px solid rgba(255,0,51,.2);
+    color:#ff7085;
+    font-size:10px;
 }
 
-/* INFORMAÇÃO */
-
-.info-box {
-    margin-top: 13px;
-
-    padding: 13px;
-
-    border-radius: 13px;
-
-    background: rgba(255, 0, 51, .05);
-
-    border: 1px solid rgba(255, 0, 51, .15);
-
-    color: #a99a9c;
-
-    font-size: 10px;
-
-    line-height: 1.5;
-
-    text-align: center;
+.footer{
+    padding:20px 5px;
+    text-align:center;
+    color:#5d5355;
+    font-size:9px;
+    line-height:1.7;
 }
 
-/* FOOTER */
-
-.footer {
-    padding: 20px 5px;
-
-    text-align: center;
-
-    color: #5f5557;
-
-    font-size: 10px;
-
-    line-height: 1.6;
-}
-
-/* MOBILE */
-
-@media (max-width: 360px) {
-    .panel-title {
-        font-size: 23px;
-    }
-
-    .section {
-        padding: 13px;
-    }
-
-    .option {
-        padding: 11px;
-    }
+@media(max-width:360px){
+    .title{font-size:23px}
+    .game{padding:11px}
+    .launch{padding:9px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="space" id="space"></div>
-
+<div id="stars"></div>
 
 <!-- LOGIN -->
 
-<div id="loginPage">
+<div id="login">
 
-    <div class="login-card">
+    <div class="login-box">
 
         <div class="logo">
             AIM <span>HEAD</span>
@@ -604,8 +428,7 @@ body {
         </div>
 
         <input
-            id="keyInput"
-            class="key-input"
+            id="key"
             type="password"
             inputmode="numeric"
             placeholder="DIGITE SUA KEY"
@@ -613,17 +436,13 @@ body {
         >
 
         <button
-            class="login-button"
-            id="loginButton"
-            type="button"
+            class="btn"
+            id="enter"
         >
             ENTRAR
         </button>
 
-        <div
-            id="loginError"
-            class="login-error"
-        >
+        <div id="error">
             KEY INCORRETA
         </div>
 
@@ -634,56 +453,108 @@ body {
 
 <!-- PAINEL -->
 
-<main id="panelPage">
+<main id="panel">
 
-    <header class="panel-header">
+    <header class="header">
 
-        <div class="panel-title">
+        <div class="title">
             PAINEL <span>AIM HEAD</span>
         </div>
 
-        <div class="panel-subtitle">
+        <div class="subtitle">
             GALAXY RED EDITION • EXOTIC LINOX
         </div>
 
         <div class="online">
-
-            <span class="online-dot"></span>
-
+            <span class="dot"></span>
             SISTEMA ONLINE
-
         </div>
 
     </header>
 
 
-    <!-- CONTROLES -->
+    <!-- ABRIR JOGOS -->
 
     <section class="section">
 
         <div class="section-title">
-            🎯 <span>CONTROLES</span>
+            🎮 <span>ABRIR JOGO</span>
         </div>
 
+        <div class="game">
+
+            <div class="game-icon">🔥</div>
+
+            <div class="game-info">
+
+                <div class="game-name">
+                    FREE FIRE
+                </div>
+
+                <div class="game-status">
+                    Abrir versão normal
+                </div>
+
+            </div>
+
+            <button
+                class="btn launch"
+                onclick="openGame('normal')"
+            >
+                ABRIR
+            </button>
+
+        </div>
+
+
+        <div class="game">
+
+            <div class="game-icon">⚡</div>
+
+            <div class="game-info">
+
+                <div class="game-name">
+                    FREE FIRE MAX
+                </div>
+
+                <div class="game-status">
+                    Abrir versão MAX
+                </div>
+
+            </div>
+
+            <button
+                class="btn launch"
+                onclick="openGame('max')"
+            >
+                ABRIR
+            </button>
+
+        </div>
+
+        <div id="message"></div>
+
+    </section>
+
+
+    <!-- CONTROLES VISUAIS -->
+
+    <section class="section">
+
+        <div class="section-title">
+            🎯 <span>CONTROLES VISUAIS</span>
+        </div>
 
         <div class="option">
 
             <div>
-                <div class="option-name">
-                    Aimbot
-                </div>
-
-                <div class="option-description">
-                    Interface demonstrativa
-                </div>
+                <div class="name">Aimbot</div>
+                <div class="desc">Demonstração visual</div>
             </div>
 
             <label class="switch">
-
                 <input type="checkbox">
-
                 <span class="slider"></span>
-
             </label>
 
         </div>
@@ -692,21 +563,13 @@ body {
         <div class="option">
 
             <div>
-                <div class="option-name">
-                    No Recoil
-                </div>
-
-                <div class="option-description">
-                    Interface demonstrativa
-                </div>
+                <div class="name">No Recoil</div>
+                <div class="desc">Demonstração visual</div>
             </div>
 
             <label class="switch">
-
                 <input type="checkbox">
-
                 <span class="slider"></span>
-
             </label>
 
         </div>
@@ -715,21 +578,13 @@ body {
         <div class="option">
 
             <div>
-                <div class="option-name">
-                    Aim FOV
-                </div>
-
-                <div class="option-description">
-                    Ajuste visual
-                </div>
+                <div class="name">Aim FOV</div>
+                <div class="desc">Controle visual</div>
             </div>
 
             <label class="switch">
-
                 <input type="checkbox">
-
                 <span class="slider"></span>
-
             </label>
 
         </div>
@@ -737,7 +592,7 @@ body {
     </section>
 
 
-    <!-- VISUAL -->
+    <!-- ESP VISUAL -->
 
     <section class="section">
 
@@ -745,89 +600,40 @@ body {
             👁️ <span>VISUAL</span>
         </div>
 
-
         <div class="option">
-
-            <div class="option-name">
-                ESP Line
-            </div>
+            <div class="name">ESP Line</div>
 
             <label class="switch">
-
                 <input type="checkbox">
-
                 <span class="slider"></span>
-
             </label>
-
         </div>
 
-
         <div class="option">
-
-            <div class="option-name">
-                ESP Box
-            </div>
+            <div class="name">ESP Box</div>
 
             <label class="switch">
-
                 <input type="checkbox">
-
                 <span class="slider"></span>
-
             </label>
-
         </div>
 
-
         <div class="option">
-
-            <div class="option-name">
-                ESP Skeleton
-            </div>
+            <div class="name">ESP Skeleton</div>
 
             <label class="switch">
-
                 <input type="checkbox">
-
                 <span class="slider"></span>
-
             </label>
-
         </div>
 
-
         <div class="option">
-
-            <div class="option-name">
-                ESP Name
-            </div>
+            <div class="name">ESP Name</div>
 
             <label class="switch">
-
                 <input type="checkbox">
-
                 <span class="slider"></span>
-
             </label>
-
-        </div>
-
-
-        <div class="option">
-
-            <div class="option-name">
-                Wall Vision
-            </div>
-
-            <label class="switch">
-
-                <input type="checkbox">
-
-                <span class="slider"></span>
-
-            </label>
-
         </div>
 
     </section>
@@ -838,26 +644,18 @@ body {
     <section class="section">
 
         <div class="section-title">
-            🔭 <span>FOV</span>
+            🔭 <span>FOV VISUAL</span>
         </div>
 
-        <div class="fov-container">
+        <div class="fov-box">
 
-            <div class="fov-header">
-
-                <span>
-                    Intensidade visual
-                </span>
-
-                <span id="fovValue">
-                    90°
-                </span>
-
+            <div class="fov-head">
+                <span>Intensidade</span>
+                <span id="fovValue">90°</span>
             </div>
 
             <input
-                id="fovRange"
-                class="fov-range"
+                id="fov"
                 type="range"
                 min="1"
                 max="180"
@@ -869,22 +667,16 @@ body {
     </section>
 
 
-    <div class="info-box">
-
-        PAINEL AIM HEAD • EXOTIC LINOX<br>
-
-        Interface visual demonstrativa.
-        Os controles não possuem integração
-        com jogos ou processos externos.
-
+    <div class="notice">
+        EXOTIC LINOX • AIM HEAD<br>
+        Interface demonstrativa. Os controles acima
+        não alteram nem injetam código no jogo.
     </div>
 
 
     <footer class="footer">
-
         EXOTIC LINOX © 2026<br>
         GALAXY RED EDITION
-
     </footer>
 
 </main>
@@ -894,127 +686,129 @@ body {
 
 /* ESTRELAS */
 
-(function createStars() {
+const stars = document.getElementById("stars");
 
-    const space =
-        document.getElementById("space");
+for(let i = 0; i < 100; i++){
 
-    if (!space) return;
+    const s = document.createElement("div");
 
-    for (let i = 0; i < 100; i++) {
+    s.className = "star";
 
-        const star =
-            document.createElement("div");
+    s.style.left =
+        Math.random() * 100 + "%";
 
-        star.className = "star";
+    s.style.top =
+        Math.random() * 100 + "%";
 
-        star.style.left =
-            Math.random() * 100 + "%";
+    s.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
 
-        star.style.top =
-            Math.random() * 100 + "%";
+    s.style.animationDelay =
+        Math.random() * 8 + "s";
 
-        star.style.animationDelay =
-            Math.random() * 8 + "s";
-
-        star.style.animationDuration =
-            (5 + Math.random() * 8) + "s";
-
-        space.appendChild(star);
-    }
-
-})();
-
-
-/* ELEMENTOS */
-
-const loginPage =
-    document.getElementById("loginPage");
-
-const panelPage =
-    document.getElementById("panelPage");
-
-const keyInput =
-    document.getElementById("keyInput");
-
-const loginButton =
-    document.getElementById("loginButton");
-
-const loginError =
-    document.getElementById("loginError");
-
-const fovRange =
-    document.getElementById("fovRange");
-
-const fovValue =
-    document.getElementById("fovValue");
+    stars.appendChild(s);
+}
 
 
 /* LOGIN */
 
-function doLogin() {
+const key = document.getElementById("key");
+const enter = document.getElementById("enter");
+const error = document.getElementById("error");
 
-    const key =
-        keyInput.value.trim();
+function login(){
 
-    if (key === "01") {
+    if(key.value.trim() === "01"){
 
-        loginPage.style.display = "none";
+        document.getElementById("login").style.display = "none";
 
-        panelPage.style.display = "block";
+        document.getElementById("panel").style.display = "block";
 
-        loginError.style.display = "none";
+    }else{
 
-    } else {
+        error.style.display = "block";
 
-        loginError.style.display = "block";
+        key.value = "";
 
-        keyInput.value = "";
-
-        keyInput.focus();
-
+        key.focus();
     }
-
 }
 
+enter.addEventListener("click", login);
 
-/* BOTÃO */
+key.addEventListener("keydown", function(e){
 
-loginButton.addEventListener(
-    "click",
-    doLogin
-);
-
-
-/* ENTER */
-
-keyInput.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Enter") {
-
-            event.preventDefault();
-
-            doLogin();
-
-        }
-
+    if(e.key === "Enter"){
+        login();
     }
-);
+
+});
 
 
 /* FOV */
 
-fovRange.addEventListener(
-    "input",
-    function() {
+const fov = document.getElementById("fov");
+const fovValue = document.getElementById("fovValue");
 
-        fovValue.textContent =
-            this.value + "°";
+fov.addEventListener("input", function(){
+
+    fovValue.textContent =
+        this.value + "°";
+
+});
+
+
+/* ABRIR JOGO */
+
+function openGame(type){
+
+    const message =
+        document.getElementById("message");
+
+    let packageName;
+
+    if(type === "normal"){
+
+        packageName = "com.dts.freefireth";
+
+    }else{
+
+        packageName = "com.dts.freefiremax";
 
     }
-);
+
+    message.style.display = "block";
+
+    message.textContent =
+        "Tentando abrir " +
+        (type === "normal"
+            ? "Free Fire..."
+            : "Free Fire MAX...");
+
+    /*
+       Intent Android.
+
+       Se o navegador/Android permitir,
+       o sistema tentará abrir o aplicativo.
+    */
+
+    const intent =
+        "intent://#Intent;" +
+        "scheme=freefire;" +
+        "package=" +
+        packageName +
+        ";" +
+        "end";
+
+    window.location.href = intent;
+
+    setTimeout(function(){
+
+        message.textContent =
+            "Se o jogo não abriu, essa versão não está instalada ou o navegador bloqueou a abertura.";
+
+    }, 1800);
+}
 
 </script>
 
