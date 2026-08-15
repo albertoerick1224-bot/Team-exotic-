@@ -10,14 +10,9 @@
 
 <meta name="theme-color" content="#080000">
 
-<title>PAINEL AIM HEAD</title>
+<title>PAINEL AIM HEAD • EXOTIC LINOX</title>
 
 <style>
-
-/* ==============================
-   CONFIGURAÇÕES
-================================ */
-
 :root {
     --red: #ff0033;
     --red2: #ff1744;
@@ -26,10 +21,6 @@
     --text: #ffffff;
     --muted: #a99a9c;
 }
-
-/* ==============================
-   RESET
-================================ */
 
 * {
     margin: 0;
@@ -64,17 +55,11 @@ body {
         );
 
     color: var(--text);
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
+    font-family: Arial, Helvetica, sans-serif;
     overflow-x: hidden;
 }
 
-/* ==============================
-   ESTRELAS
-================================ */
+/* ESTRELAS */
 
 .space {
     position: fixed;
@@ -95,7 +80,6 @@ body {
 }
 
 @keyframes moveStar {
-
     0% {
         transform: translateY(0);
         opacity: .2;
@@ -111,9 +95,7 @@ body {
     }
 }
 
-/* ==============================
-   LOGIN
-================================ */
+/* LOGIN */
 
 #loginPage {
     position: fixed;
@@ -250,9 +232,7 @@ body {
     font-size: 13px;
 }
 
-/* ==============================
-   PAINEL
-================================ */
+/* PAINEL */
 
 #panelPage {
     display: none;
@@ -265,12 +245,9 @@ body {
     padding: 15px 12px 35px;
 }
 
-/* ==============================
-   HEADER
-================================ */
+/* HEADER */
 
 .panel-header {
-
     padding: 20px;
 
     border-radius: 22px;
@@ -286,7 +263,6 @@ body {
 }
 
 .panel-title {
-
     font-size: 27px;
 
     font-weight: 900;
@@ -303,7 +279,6 @@ body {
 }
 
 .panel-subtitle {
-
     margin-top: 7px;
 
     color: #988d8f;
@@ -312,7 +287,6 @@ body {
 }
 
 .online {
-
     display: inline-flex;
 
     align-items: center;
@@ -335,7 +309,6 @@ body {
 }
 
 .online-dot {
-
     width: 7px;
     height: 7px;
 
@@ -347,12 +320,9 @@ body {
         0 0 8px var(--red);
 }
 
-/* ==============================
-   SEÇÕES
-================================ */
+/* SEÇÕES */
 
 .section {
-
     margin-top: 13px;
 
     padding: 16px;
@@ -368,7 +338,6 @@ body {
 }
 
 .section-title {
-
     margin-bottom: 13px;
 
     color: #ffffff;
@@ -384,12 +353,9 @@ body {
     color: var(--red);
 }
 
-/* ==============================
-   OPÇÕES
-================================ */
+/* OPÇÕES */
 
 .option {
-
     display: flex;
 
     align-items: center;
@@ -420,14 +386,11 @@ body {
 }
 
 .option-name {
-
     font-size: 14px;
-
     font-weight: 700;
 }
 
 .option-description {
-
     margin-top: 3px;
 
     color: #776d6f;
@@ -435,12 +398,9 @@ body {
     font-size: 10px;
 }
 
-/* ==============================
-   SWITCH
-================================ */
+/* SWITCH */
 
 .switch {
-
     position: relative;
 
     width: 49px;
@@ -454,7 +414,6 @@ body {
 }
 
 .slider {
-
     position: absolute;
 
     inset: 0;
@@ -469,7 +428,6 @@ body {
 }
 
 .slider::before {
-
     content: "";
 
     position: absolute;
@@ -488,7 +446,6 @@ body {
 }
 
 .switch input:checked + .slider {
-
     background: rgba(255, 0, 51, .35);
 
     border-color: var(--red);
@@ -498,7 +455,6 @@ body {
 }
 
 .switch input:checked + .slider::before {
-
     transform: translateX(22px);
 
     background: #ffffff;
@@ -507,12 +463,9 @@ body {
         0 0 10px var(--red);
 }
 
-/* ==============================
-   FOV
-================================ */
+/* FOV */
 
 .fov-container {
-
     padding: 14px;
 
     border-radius: 14px;
@@ -521,7 +474,6 @@ body {
 }
 
 .fov-header {
-
     display: flex;
 
     justify-content: space-between;
@@ -538,7 +490,6 @@ body {
 }
 
 .fov-range {
-
     width: 100%;
 
     appearance: none;
@@ -553,7 +504,6 @@ body {
 }
 
 .fov-range::-webkit-slider-thumb {
-
     appearance: none;
 
     width: 19px;
@@ -570,7 +520,6 @@ body {
 }
 
 .fov-range::-moz-range-thumb {
-
     width: 19px;
     height: 19px;
 
@@ -581,12 +530,9 @@ body {
     border: none;
 }
 
-/* ==============================
-   STATUS
-================================ */
+/* INFORMAÇÃO */
 
 .info-box {
-
     margin-top: 13px;
 
     padding: 13px;
@@ -606,12 +552,9 @@ body {
     text-align: center;
 }
 
-/* ==============================
-   FOOTER
-================================ */
+/* FOOTER */
 
 .footer {
-
     padding: 20px 5px;
 
     text-align: center;
@@ -623,12 +566,9 @@ body {
     line-height: 1.6;
 }
 
-/* ==============================
-   MOBILE
-================================ */
+/* MOBILE */
 
 @media (max-width: 360px) {
-
     .panel-title {
         font-size: 23px;
     }
@@ -641,19 +581,15 @@ body {
         padding: 11px;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- FUNDO -->
 <div class="space" id="space"></div>
 
 
-<!-- ==========================
-     LOGIN
-=========================== -->
+<!-- LOGIN -->
 
 <div id="loginPage">
 
@@ -664,7 +600,7 @@ body {
         </div>
 
         <div class="creator">
-            PAINEL FUTURISTA • CRIADOR SILVAX
+            PAINEL FUTURISTA • EXOTIC LINOX
         </div>
 
         <input
@@ -696,9 +632,7 @@ body {
 </div>
 
 
-<!-- ==========================
-     PAINEL
-=========================== -->
+<!-- PAINEL -->
 
 <main id="panelPage">
 
@@ -709,7 +643,7 @@ body {
         </div>
 
         <div class="panel-subtitle">
-            GALAXY RED EDITION • SILVAX
+            GALAXY RED EDITION • EXOTIC LINOX
         </div>
 
         <div class="online">
@@ -935,11 +869,9 @@ body {
     </section>
 
 
-    <!-- INFORMAÇÃO -->
-
     <div class="info-box">
 
-        PAINEL AIM HEAD • SILVAX<br>
+        PAINEL AIM HEAD • EXOTIC LINOX<br>
 
         Interface visual demonstrativa.
         Os controles não possuem integração
@@ -950,7 +882,7 @@ body {
 
     <footer class="footer">
 
-        AIM HEAD © 2026<br>
+        EXOTIC LINOX © 2026<br>
         GALAXY RED EDITION
 
     </footer>
@@ -960,19 +892,19 @@ body {
 
 <script>
 
-/* ==============================
-   ESTRELAS
-================================ */
+/* ESTRELAS */
 
 (function createStars() {
 
-    const space = document.getElementById("space");
+    const space =
+        document.getElementById("space");
 
     if (!space) return;
 
     for (let i = 0; i < 100; i++) {
 
-        const star = document.createElement("div");
+        const star =
+            document.createElement("div");
 
         star.className = "star";
 
@@ -994,9 +926,7 @@ body {
 })();
 
 
-/* ==============================
-   ELEMENTOS
-================================ */
+/* ELEMENTOS */
 
 const loginPage =
     document.getElementById("loginPage");
@@ -1020,9 +950,7 @@ const fovValue =
     document.getElementById("fovValue");
 
 
-/* ==============================
-   LOGIN
-================================ */
+/* LOGIN */
 
 function doLogin() {
 
@@ -1036,8 +964,6 @@ function doLogin() {
         panelPage.style.display = "block";
 
         loginError.style.display = "none";
-
-        document.body.style.overflowX = "hidden";
 
     } else {
 
@@ -1078,51 +1004,19 @@ keyInput.addEventListener(
 );
 
 
-/* ==============================
-   FOV
-================================ */
-
-function updateFov() {
-
-    fovValue.textContent =
-        fovRange.value + "°";
-
-}
+/* FOV */
 
 fovRange.addEventListener(
     "input",
-    updateFov
-);
+    function() {
 
+        fovValue.textContent =
+            this.value + "°";
 
-/* ==============================
-   PREVENIR ZOOM DUPLO TOQUE
-================================ */
-
-let lastTouch = 0;
-
-document.addEventListener(
-    "touchend",
-    function(event) {
-
-        const now =
-            Date.now();
-
-        if (now - lastTouch <= 300) {
-
-            event.preventDefault();
-
-        }
-
-        lastTouch = now;
-
-    },
-    {
-        passive: false
     }
 );
 
 </script>
 
 </body>
-    </html>
+</html>
